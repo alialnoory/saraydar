@@ -1,8 +1,8 @@
 # Saraydar project system: setup
 
-Visitors use **https://portal.saraydar.com**, served by Netlify. Netlify passes every request through (a proxy, not a redirect) to the
-Render service `saraydar-api` (Node server plus a Postgres database), which renders all pages, handles sign-in and stores the data.
-The browser never leaves portal.saraydar.com. See `netlify.toml`.
+Visitors use **https://portal.saraydar.com**, a custom domain on the Render service `saraydar-api` (Node server plus a Postgres
+database), which renders all pages, handles sign-in and stores the data. The DNS record for `portal` (Bluehost, saraydar.com) is a CNAME
+to `saraydar-api.onrender.com`; Render issues the certificate. Netlify is no longer used (its free plan paused the site, Nov 2026).
 Tables, the starting project data and the first administrator are created automatically on first start.
 
 ## 1. Deploy on Render (about 5 minutes, works from a phone)

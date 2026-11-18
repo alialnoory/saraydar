@@ -42,9 +42,8 @@ function createPortal({ pool, secret, mailer, env = process.env }) {
   const core = createCore({ pool });
   // Two-step verification is off unless REQUIRE_MFA=1 (owner decision 2026-10-23).
   const mfaOn = env.REQUIRE_MFA === '1';
-  // The site is served on its public address (https://portal.saraydar.com, through Netlify) and directly on Render.
-  // Behind the Netlify proxy the Host header is the Render address while the browser's Origin is the public one,
-  // so the public addresses (APP_URL, PUBLIC_ORIGINS, CORS_ORIGINS) count as this site's own origin.
+  // The site is served on its public address (https://portal.saraydar.com) and on the Render address. If a proxy in
+  // front ever passes the Render address as Host while the browser's Origin is the public one, the public addresses (APP_URL, PUBLIC_ORIGINS, CORS_ORIGINS) count as this site's own origin.
   const ownHosts = new Set([env.APP_URL, ...String(env.PUBLIC_ORIGINS || '').split(','), ...String(env.CORS_ORIGINS || '').split(',')]
     .map(s => String(s || '').trim()).filter(Boolean).map(s => { try { return new URL(s).host; } catch (e) { return null; } }).filter(Boolean));
   core.isOwnHost = (req, host) => !!host && (host === req.get('host') || ownHosts.has(host));

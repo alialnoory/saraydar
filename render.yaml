@@ -28,13 +28,13 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: CORS_ORIGINS
-        value: https://portal.saraydar.com,https://saraydar.netlify.app
+        value: https://portal.saraydar.com
       # public address used in emailed links and accepted as this site's own origin on form posts
       - key: APP_URL
         value: https://portal.saraydar.com
-      # Netlify + Render's own proxy sit in front of the app
+      # only Render's own proxy sits in front of the app (portal.saraydar.com points straight at Render since 2026-11-18)
       - key: TRUST_PROXY_HOPS
-        value: "2"
+        value: "1"
       - key: ADMIN_EMAIL
         sync: false
       - key: ADMIN_PASSWORD
