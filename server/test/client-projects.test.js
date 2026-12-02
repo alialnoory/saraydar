@@ -23,6 +23,10 @@ test('fee calculations: daily proration, mid-month fee change, tax rounding', ()
   const mar = fees.monthlyLines([v1, v2], '2026-03');
   assert.deepEqual(mar.lines.map(l => l.amount), [Math.round(1500000 * 15 / 31), Math.round(1800000 * 16 / 31)]);
   assert.equal(fees.monthlyLines([v1, v2], '2025-12').lines.length, 0);    // before the agreement
+  // a new version with the same fee does not split the month (owner report 2026-12-02: two lines for November)
+  const v3 = { ...v1, id: 'c', version: 3, effective_from: '2026-11-02', monthly_fee_minor: 400000 }, v0 = { ...v1, monthly_fee_minor: 400000 };
+  const nov = fees.monthlyLines([v0, v3], '2026-11');
+  assert.equal(nov.lines.length, 1); assert.equal(nov.lines[0].amount, 400000); assert.equal(nov.lines[0].description, 'Project management fee — November 2026');
   assert.equal(fees.monthlyLines([{ ...v1, proration: 'none' }], '2026-01').lines[0].amount, 1500000);
   assert.equal(fees.taxOf(1234567, 'rate', 1000), 123457);                  // 10%, half-up on the last mil
   assert.equal(fees.taxOf(1234567, 'none', 1000), 0);

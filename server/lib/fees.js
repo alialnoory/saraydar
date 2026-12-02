@@ -38,7 +38,10 @@ function monthlyLines(versions, ym) {
   for (let d = mo.start; d <= mo.end; d = addDays(d, 1)) {
     const v = termsOn(versions, d);
     const last = runs[runs.length - 1];
-    if (v && last && last.v.id === v.id && addDays(last.to, 1) === d) last.to = d;
+    // a new terms version with the same fee (for example after an edit that changed something else) does not split
+    // the month into two lines (owner request 2026-12-02)
+    const same = last && v && (last.v.id === v.id || (Number(last.v.monthly_fee_minor) === Number(v.monthly_fee_minor) && last.v.currency === v.currency && last.v.proration === v.proration));
+    if (same && addDays(last.to, 1) === d) { last.to = d; last.v = v; }
     else if (v) runs.push({ v, from: d, to: d });
   }
   if (!runs.length) return { month: mo, lines: [], covered: 0, reason: 'No active management-agreement terms cover this month.' };
